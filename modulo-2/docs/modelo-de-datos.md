@@ -51,8 +51,12 @@ Con tres interfaces y la propiedad literal `tipo` como discriminante:
   permite usar las propiedades de esa variante.
 - Un objeto como `{ tipo: "SUSPENDIDA", notaMedia: 5 }` no compila.
 
-`generarReporte` cubre los tres casos con un `switch`. En el módulo 3 se
-reforzará con comprobación exhaustiva mediante `never`.
+`generarReporte` cubre los tres casos con un `switch` y un `default` con
+comprobación exhaustiva: asigna `estado` a una variable de tipo `never`. Si
+se añade una variante a la unión y no se trata en la función, el compilador
+falla, así que el cambio obliga a actualizar todos los puntos que evalúan el
+estado. Además, el `default` lanza un error en ejecución si llegara un dato
+externo con un `tipo` no previsto.
 
 ## 5. Genéricos: `RespuestaAPI<T>`
 
